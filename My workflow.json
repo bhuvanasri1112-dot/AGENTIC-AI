@@ -1,0 +1,1921 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "STUDENT AND REVIEW GIVER FORM",
+        "formDescription": "INDUSTRY ORIENTED MINI PROJECT EVALUATION FORM SRK COLLEGE DEPT OF CSM",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Student Name"
+            },
+            {
+              "fieldLabel": "Roll Number"
+            },
+            {
+              "fieldLabel": "Team Number"
+            },
+            {
+              "fieldLabel": "Project Title"
+            },
+            {
+              "fieldLabel": "Review Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Review 1"
+                  },
+                  {
+                    "option": "Review 2"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Review Date",
+              "fieldType": "date"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bf1aebd6-e628-4d0b-8bab-011e11b08081",
+      "name": "Student and Review Details",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -864,
+        -496
+      ],
+      "webhookId": "283659b9-719e-4858-a0fe-b88334bae824",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "evaluation_criteria",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "review_type",
+              "condition": "eq",
+              "keyValue": "={{ $json['Review Type'] }}"
+            }
+          ]
+        }
+      },
+      "id": "a2fff973-c2c5-4f79-b809-088a4f786117",
+      "name": "Get Evaluation Criteria",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        -496
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const criteria = $input.all();\n \nreturn [\n  {\n    json: {\n      review_type: criteria[0].json.review_type,\n      criteria: criteria.map(item => ({\n        criterion_id: item.json.criterion_id,\n        criterion_no: item.json.criterion_no,\n        criterion_title: item.json.criterion_title,\n        co: item.json.co,\n        description: item.json.description,\n        max_score: item.json.max_score\n      }))\n    }\n  }\n];"
+      },
+      "id": "1bd1954f-a8e0-4e8b-b495-f5aea4b9dbe6",
+      "name": "Prepare Criteria",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -512
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[0].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[1].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[2].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[3].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[4].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[5].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[6].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[7].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[8].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "={{ $('Get Evaluation Criteria').all()[9].json.criterion_title }}",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1"
+                  },
+                  {
+                    "option": "2"
+                  },
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "4"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "29d853ba-4c90-438a-bd16-ea24f62d2cbe",
+      "name": "Evaluation Form",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        96,
+        -400
+      ],
+      "alwaysOutputData": true,
+      "webhookId": "a363e913-2710-44fa-9fbe-3141d766cd8b"
+    },
+    {
+      "parameters": {
+        "jsCode": "const scoreForm = $input.first().json;\n \n// Original information from Form 1\n\nconst originalForm = $('Student and Review Details').first().json;\n \n// Criteria retrieved from Supabase\n\nconst criteria = $('Get Evaluation Criteria').all();\n \nconst scores = criteria.map((item) => {\n\n  const criterion = item.json;\n\n  const selectedValue = scoreForm[criterion.criterion_title];\n \n  const score = selectedValue\n\n    ? parseInt(String(selectedValue).split(' - ')[0], 10)\n\n    : null;\n \n  return {\n\n    criterion_id: criterion.criterion_id,\n\n    criterion_no: criterion.criterion_no,\n\n    criterion_title: criterion.criterion_title,\n\n    co: criterion.co,\n\n    score: score\n\n  };\n\n});\n \n// Calculate Review total\n\nconst totalMarks = scores.reduce(\n\n  (total, item) => total + (item.score || 0),\n\n  0\n\n);\n \nreturn [\n\n  {\n\n    json: {\n\n      student_name: originalForm[\"Student Name\"],\n\n      roll_number: originalForm[\"Roll Number\"],\n\n      team_number: originalForm[\"Team Number\"],\n\n      project_title: originalForm[\"Project Title\"],\n\n      review_type: originalForm[\"Review Type\"],\n\n      review_date: originalForm[\"Review Date\"],\n \n      total_marks: totalMarks,\n\n      max_marks: 40,\n \n      percentage: Number(((totalMarks / 40) * 100).toFixed(2)),\n \n      scores: scores\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "9ac9410f-fb1c-41f4-9dfe-49b93a2e52f4",
+      "name": "Prepare Evaluation Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -560
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "project_teams",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "team_number",
+              "condition": "eq",
+              "keyValue": "={{ $('Prepare Evaluation Result').first().json.team_number }}"
+            }
+          ]
+        }
+      },
+      "id": "78fe193f-8dc4-4987-9cc8-30145a8e9290",
+      "name": "Find Team",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -560
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8c421755-b742-4a10-bc71-26e5ce8ab739",
+              "leftValue": "={{!!$('Find Team').first().json.team_id}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "753b499a-9955-46e9-9979-ff007c79de10",
+      "name": "Team Exists",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        784,
+        -544
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea964eac-b8ab-43db-8077-fed9a1e9bf7e",
+              "name": "team_id",
+              "value": "={{ $json.team_id }}",
+              "type": "number"
+            },
+            {
+              "id": "62e998b9-58dd-4923-acdb-57f027fb5eee",
+              "name": "team_number",
+              "value": "={{ $json.team_number }}",
+              "type": "string"
+            },
+            {
+              "id": "858a307a-4c7e-4485-8412-e6eaf6b403be",
+              "name": "project_title",
+              "value": "={{ $json.project_title }}",
+              "type": "string"
+            },
+            {
+              "id": "40aea533-c6f4-4baa-9ab1-b2b0990ccb03",
+              "name": "supervisor_id",
+              "value": "={{ $json.supervisor_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2f657182-6be7-4372-a3cb-85fe0f5006b2",
+      "name": "Use Existing Team",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        -608
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "project_teams",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "team_number",
+              "fieldValue": "={{ $('Prepare Evaluation Result').first().json.team_number }}"
+            },
+            {
+              "fieldId": "project_title",
+              "fieldValue": "={{ $('Prepare Evaluation Result').first().json.project_title }}"
+            }
+          ]
+        }
+      },
+      "id": "05ea6496-9fb8-40f1-b9ec-7df892720be1",
+      "name": "Create Team",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        -464
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "students",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "roll_no",
+              "condition": "eq",
+              "keyValue": "={{ $('Student and Review Details').first().json['Roll Number'] }}"
+            }
+          ]
+        }
+      },
+      "id": "23c74339-42c5-4f26-9e1c-6796dde96be7",
+      "name": "Find student",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        -800
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "996deebc-582d-4a7f-8ead-9581af98a6f4",
+              "leftValue": "={{  !!$('Find student').first().json.student_id  }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "12f81a20-6391-4ede-9475-371942625786",
+      "name": "Student Exists",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2064,
+        -800
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "473ff564-b5a8-4cea-ba42-ef8186428eeb",
+              "name": "student_id",
+              "value": "={{ $('Find student').first().json.student_id}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43f11d12-59a3-4b0b-a35f-290e8009394c",
+      "name": "Use Existing Student",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2320,
+        -1168
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "students",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "student_name",
+              "fieldValue": "={{ $('Student and Review Details').first().json['Student Name'] }}"
+            },
+            {
+              "fieldId": "roll_no",
+              "fieldValue": "={{ $('Student and Review Details').first().json['Roll Number'] }}"
+            }
+          ]
+        }
+      },
+      "id": "e282da90-bdc5-40e9-869c-ac1e97ab2141",
+      "name": "Create Student",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        -912
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "b9ea4c4d-a126-4b22-810c-ce606c3784bf",
+      "name": "Merge Team",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1392,
+        -560
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "aa3d3ca2-1f8e-4edd-9c3c-bdd0b85fa1ac",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2640,
+        -880
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n \nconst team = items.find(\n\n  item => item.json.team_id !== null && item.json.team_id !== undefined\n\n);\n \nif (!team) {\n\n  throw new Error('No valid team_id found in Merge Team output');\n\n}\n \nreturn [\n\n  {\n\n    json: team.json\n\n  }\n\n];\n "
+      },
+      "id": "0e1dfbf1-5a20-43f4-a8ae-8fadd63c4b51",
+      "name": "Get Selected Team",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        -512
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "43b8d82c-1015-46d3-9ad1-5c51c91f1ef3",
+      "name": "Merge Student & Team",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2352,
+        -304
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n \nconst student = items.find(\n\n  item => item.json.student_id !== null && item.json.student_id !== undefined\n\n);\n \nif (!student) {\n\n  throw new Error('No valid student_id found in Merge output');\n\n}\n \nreturn [\n\n  {\n\n    json: student.json\n\n  }\n\n];\n "
+      },
+      "id": "cb0ee191-cb9b-496d-bad8-ac9bac69e7b2",
+      "name": "Get Selected Student",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        -656
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96469700-299a-42e1-8366-eb37b518c3ee",
+              "name": "review_id",
+              "value": "={{ $('Find Project Review').first().json.review_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8e69ad32-81bf-4a7a-a64b-054f6035d71a",
+      "name": "Use Existing Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3536,
+        -912
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "1b324bcb-5518-41d6-a3f7-0ead983f5af1",
+      "name": "Merge Review Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3888,
+        -720
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "project_reviews",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "team_id",
+              "fieldValue": "={{ $('Get Selected Team').first().json.team_id }}"
+            },
+            {
+              "fieldId": "review_type",
+              "fieldValue": "={{ $('Prepare Evaluation Result').first().json.review_type }}"
+            },
+            {
+              "fieldId": "review_date",
+              "fieldValue": "={{ $('Prepare Evaluation Result').first().json.review_date }}"
+            }
+          ]
+        }
+      },
+      "id": "96c578da-59d2-430a-88c4-2915b2deabd2",
+      "name": "Create Project Review",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3568,
+        -656
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const scores = $('Find Review 1 Scores').all();\n \nif (scores.length === 0) {\n\n  return [\n\n    {\n\n      json: {\n\n        review_id: 1,\n\n        student_id: null,\n\n        total_marks: 0,\n\n        max_marks: 40,\n\n        percentage: 0\n\n      }\n\n    }\n\n  ];\n\n}\n \nconst studentId = scores[0].json.student_id;\n \nconst totalMarks = scores.reduce((total, item) => {\n\n  return total + Number(item.json.score || 0);\n\n}, 0);\n \nconst maxMarks = 40;\n \nconst percentage = (totalMarks / maxMarks) * 100;\n \nreturn [\n\n  {\n\n    json: {\n\n      review_id: 1,\n\n      student_id: studentId,\n\n      total_marks: totalMarks,\n\n      max_marks: maxMarks,\n\n      percentage: Number(percentage.toFixed(2))\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "d066ae74-6f88-463e-bcf5-748b309b59fa",
+      "name": "Calculate Review 1 Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5088,
+        -672
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "a4b2f93c-2637-41a7-b73b-94213556d7f5",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        5440,
+        -688
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get ALL records directly from Find Review 2 Scores\n\nconst scores = $('Find Review 2 Scores').all();\n \n// Safety check\n\nif (scores.length === 0) {\n\n  return [\n\n    {\n\n      json: {\n\n        review_id: 2,\n\n        student_id: null,\n\n        number_of_scores: 0,\n\n        total_marks: 0,\n\n        max_marks: 40,\n\n        percentage: 0\n\n      }\n\n    }\n\n  ];\n\n}\n \n// Get student ID\n\nconst studentId = scores[0].json.student_id;\n \n// Calculate total of all Review 2 scores\n\nconst totalMarks = scores.reduce(\n\n  (total, item) => {\n\n    return total + Number(item.json.score || 0);\n\n  },\n\n  0\n\n);\n \n// Maximum marks for Review 2\n\nconst maxMarks = 40;\n \n// Calculate percentage\n\nconst percentage = (totalMarks / maxMarks) * 100;\n \n// Return result\n\nreturn [\n\n  {\n\n    json: {\n\n      review_id: 2,\n\n      student_id: studentId,\n\n      number_of_scores: scores.length,\n\n      total_marks: totalMarks,\n\n      max_marks: maxMarks,\n\n      percentage: Number(percentage.toFixed(2))\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "78c32592-ab10-47fd-9fe5-82e0abbebed9",
+      "name": "Calculate Review Result1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5248,
+        -928
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "team_members",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "team_id",
+              "fieldValue": "={{  $json.team_id }}"
+            },
+            {
+              "fieldId": "student_id",
+              "fieldValue": "={{  $json.student_id }}"
+            },
+            {
+              "fieldId": "member_position",
+              "fieldValue": "1"
+            }
+          ]
+        }
+      },
+      "id": "fba81256-0acd-4ddc-8391-ba07670cbcfa",
+      "name": "Create Team number",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2944,
+        -672
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "project_reviews",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "team_id",
+              "condition": "eq",
+              "keyValue": "={{  $json.team_id }}"
+            },
+            {
+              "keyName": "review_type",
+              "condition": "eq",
+              "keyValue": "={{ $('Prepare Evaluation Result').first().json.review_type }}"
+            }
+          ]
+        }
+      },
+      "id": "98a53c72-afcd-464d-9a84-24825f3a532a",
+      "name": "Find Project Review",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3168,
+        -880
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1b638110-875d-41e2-92de-64ede5a60b6f",
+              "leftValue": "={{ !!$('Find Project Review').first().json.review_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "268b3f0e-2398-4487-84b1-7e16d647fdfd",
+      "name": "Review Exists",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3344,
+        -688
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "project_reviews",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "team_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Create Team number').first().json.team_id}}"
+            },
+            {
+              "keyName": "review_type",
+              "condition": "eq",
+              "keyValue": "Review 2"
+            }
+          ]
+        }
+      },
+      "id": "8833789c-8d5e-48bf-8c9b-f67df9f4389a",
+      "name": "Find Review 2 Project Review",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4848,
+        -960
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "review_scores",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "student_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get Selected Student').first().json.student_id }}"
+            },
+            {
+              "keyName": "review_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find Review 2 Project Review').first().json.review_id ?? -1 }}"
+            }
+          ]
+        }
+      },
+      "id": "78bee3f9-619f-4a01-974e-62ec3e6e0197",
+      "name": "Find Review 2 Scores",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        5072,
+        -944
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const evaluation = $('Prepare Evaluation Result').first().json;\n \n// Review comes from either:\n\n// TRUE  → Use Existing Review\n\n// FALSE → Create Project Review\n\nconst review = ($('Merge Review Data').all().find(i => i.json.review_id !== null && i.json.review_id !== undefined) || $('Merge Review Data').first()).json;\n \n// Student comes from:\n\n// Create Team Member\n\nconst student = $('Create Team number').first().json;\n \n// Validate Review ID\n\nif (!review?.review_id) {\n\n  throw new Error('Review ID not found from Merge Review Data');\n\n}\n \n// Validate Student ID\n\nif (!student?.student_id) {\n\n  throw new Error('Student ID not found from Create Team Member');\n\n}\n \n// Validate evaluation scores\n\nif (!evaluation?.scores || !Array.isArray(evaluation.scores)) {\n\n  throw new Error('Evaluation scores not found from Prepare Evaluation Result');\n\n}\n \n// Prepare one record for each criterion score\n\nreturn evaluation.scores.map(item => ({\n\n  json: {\n\n    review_id: review.review_id,\n\n    student_id: student.student_id,\n\n    criterion_id: item.criterion_id,\n\n    score: item.score\n\n  }\n\n}));\n "
+      },
+      "id": "2c2114e9-2ba4-4573-ab99-e3d0eaf0f738",
+      "name": "Prepare Review Scores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4144,
+        -688
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "review_scores",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "review_id",
+              "fieldValue": "={{ $json.review_id }}"
+            },
+            {
+              "fieldId": "student_id",
+              "fieldValue": "={{ $json.student_id }}"
+            },
+            {
+              "fieldId": "criterion_id",
+              "fieldValue": "={{ $json.criterion_id }}"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $json.score }}"
+            }
+          ]
+        }
+      },
+      "id": "b440c217-3268-4706-81a7-166a1d2102f4",
+      "name": "Save Review Scores",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4368,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n \nconst first = items[0].json;\n \nconst reviewId = first.review_id;\n\nconst studentId = first.student_id;\n \nconst totalMarks = items.reduce((sum, item) => {\n\n  return sum + Number(item.json.score || 0);\n\n}, 0);\n \nconst maxMarks = items.length * 4;\n \nconst percentage = (totalMarks / maxMarks) * 100;\n \nreturn [\n\n  {\n\n    json: {\n\n      review_id: reviewId,\n\n      student_id: studentId,\n\n      total_marks: totalMarks,\n\n      max_marks: maxMarks,\n\n      percentage: Number(percentage.toFixed(2))\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "1d519981-3a3a-4d5e-98e2-503d32462aa2",
+      "name": "Calculate Review Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4576,
+        -720
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "review_scores",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "student_id",
+              "condition": "eq",
+              "keyValue": "={{  $('Calculate Review Result').first().json.student_id }}"
+            },
+            {
+              "keyName": "review_id",
+              "condition": "eq",
+              "keyValue": "={{  $('Calculate Review Result').first().json.review_id }}"
+            }
+          ]
+        }
+      },
+      "id": "2b60a3c0-0269-440f-a1cb-391f1817314e",
+      "name": "Find Review 1 Scores",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4816,
+        -672
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get Review 1 result directly\n\nconst review1 = $('Calculate Review 1 Result').first()?.json;\n \n// Get Review 2 result directly\n\nconst review2 = $('Calculate Review Result1').first()?.json;\n \n \n// Get student ID\n\nconst studentId =\n\n  review1?.student_id ??\n\n  review2?.student_id ??\n\n  $('Get Selected Student').first().json.student_id ??\n\n  null;\n \n \n// Get Review 1 marks\n\nconst review1Marks = Number(\n\n  review1?.total_marks ?? 0\n\n);\n \n \n// Get Review 2 marks\n\nconst review2Marks = Number(\n\n  review2?.total_marks ?? 0\n\n);\n \n \n// Maximum marks\n\nconst review1MaxMarks = 40;\n\nconst review2MaxMarks = 40;\n \n \n// Calculate cumulative marks\n\nconst cumulativeMarks =\n\n  review1Marks + review2Marks;\n \n \n// Maximum cumulative marks\n\nconst cumulativeMaxMarks =\n\n  review1MaxMarks + review2MaxMarks;\n \n \n// Calculate percentage\n\nconst percentage =\n\n  (cumulativeMarks / cumulativeMaxMarks) * 100;\n \n \n// Return final result\n\nreturn [\n\n  {\n\n    json: {\n\n      student_id: studentId,\n \n      review_1_marks: review1Marks,\n\n      review_1_max_marks: review1MaxMarks,\n \n      review_2_marks: review2Marks,\n\n      review_2_max_marks: review2MaxMarks,\n \n      cumulative_marks: cumulativeMarks,\n\n      cumulative_max_marks: cumulativeMaxMarks,\n \n      percentage: Number(\n\n        percentage.toFixed(2)\n\n      )\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "fdde846b-b8b8-4fec-b992-9ca730ac72b5",
+      "name": "Calculate Cumulative Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5728,
+        -704
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "evaluation_criteria",
+        "returnAll": true
+      },
+      "id": "3efe07ca-67fa-489e-9cbb-ac75008bbaad",
+      "name": "Get Evaluation Criteria1",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        5952,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ==========================================\n\n// GET DATA FROM PREVIOUS NODES\n\n// ==========================================\n \nconst criteria = $('Get Evaluation Criteria1').all();\n \nconst review1Scores = $('Find Review 1 Scores').all();\n \nconst review2Scores = $('Find Review 2 Scores').all();\n \nconst cumulative = $('Calculate Cumulative Result').first().json;\n \n \n// ==========================================\n\n// REVIEW 1 CRITERIA\n\n// ==========================================\n \nconst review1Criteria = criteria\n\n  .filter(item =>\n\n    String(item.json.review_type).replace(/[^a-z0-9]/gi, '').toUpperCase() === 'REVIEW1'\n\n  )\n\n  .map(item => {\n \n    const criterion = item.json;\n \n    const scoreRecord = review1Scores.find(\n\n      score =>\n\n        Number(score.json.criterion_id) ===\n\n        Number(criterion.criterion_no)\n\n    );\n \n    return {\n\n      criterion_no: Number(criterion.criterion_no),\n\n      criterion_id: Number(criterion.criterion_id),\n\n      criterion_title: criterion.criterion_title,\n\n      co: criterion.co,\n\n      description: criterion.description,\n \n      score: scoreRecord\n\n        ? Number(scoreRecord.json.score)\n\n        : 0,\n \n      max_score: Number(criterion.max_score || 4),\n \n      remarks: scoreRecord?.json?.remarks || null\n\n    };\n\n  });\n \n \n// ==========================================\n\n// REVIEW 2 CRITERIA\n\n// ==========================================\n \nconst review2Criteria = criteria\n\n  .filter(item =>\n\n    String(item.json.review_type).replace(/[^a-z0-9]/gi, '').toUpperCase() === 'REVIEW2'\n\n  )\n\n  .map(item => {\n \n    const criterion = item.json;\n \n    const scoreRecord = review2Scores.find(\n\n      score =>\n\n        Number(score.json.criterion_id) ===\n\n        Number(criterion.criterion_id)\n\n    );\n \n    return {\n\n      criterion_no: Number(criterion.criterion_no),\n\n      criterion_id: Number(criterion.criterion_id),\n\n      criterion_title: criterion.criterion_title,\n\n      co: criterion.co,\n\n      description: criterion.description,\n \n      score: scoreRecord\n\n        ? Number(scoreRecord.json.score)\n\n        : 0,\n \n      max_score: Number(criterion.max_score || 4),\n \n      remarks: scoreRecord?.json?.remarks || null\n\n    };\n\n  });\n \n \n// ==========================================\n\n// FINAL AI REPORT DATA\n\n// ==========================================\n \nreturn [\n\n  {\n\n    json: {\n \n      student_id: cumulative.student_id,\n \n      // --------------------------------------\n\n      // REVIEW 1\n\n      // --------------------------------------\n \n      review_1: {\n\n        total_marks: cumulative.review_1_marks,\n\n        max_marks: cumulative.review_1_max_marks,\n \n        percentage:\n\n          Number(\n\n            (\n\n              cumulative.review_1_marks /\n\n              cumulative.review_1_max_marks\n\n            ) * 100\n\n          ).toFixed(2),\n \n        criteria: review1Criteria\n\n      },\n \n \n      // --------------------------------------\n\n      // REVIEW 2\n\n      // --------------------------------------\n \n      review_2: {\n\n        total_marks: cumulative.review_2_marks,\n\n        max_marks: cumulative.review_2_max_marks,\n \n        percentage:\n\n          Number(\n\n            (\n\n              cumulative.review_2_marks /\n\n              cumulative.review_2_max_marks\n\n            ) * 100\n\n          ).toFixed(2),\n \n        criteria: review2Criteria\n\n      },\n \n \n      // --------------------------------------\n\n      // CUMULATIVE RESULT\n\n      // --------------------------------------\n \n      cumulative_result: {\n\n        total_marks: cumulative.cumulative_marks,\n\n        max_marks: cumulative.cumulative_max_marks,\n\n        percentage: cumulative.percentage\n\n      }\n \n    }\n\n  }\n\n];\n "
+      },
+      "id": "02317bef-5a14-46f6-a6cc-1fab3a6fb28e",
+      "name": "Get Evaluation Criteria 3",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6176,
+        -704
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "students",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "student_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.student_id }}"
+            }
+          ]
+        }
+      },
+      "id": "01fa18a7-30ff-4b7b-a3ca-3dbe1b522746",
+      "name": "Get Student Details",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        6400,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "team_members",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "student_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Calculate Cumulative Result').first().json.student_id }}"
+            }
+          ]
+        }
+      },
+      "id": "72208d7b-ae70-4d0e-80d1-f623971377aa",
+      "name": "Get Team Membership",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        6640,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "project_teams",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "team_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get Selected Team').first().json.team_id }}"
+            }
+          ]
+        }
+      },
+      "id": "728cbfa9-c229-4cc8-b402-c901b81d6171",
+      "name": "Get Project Details",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        6848,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get Student Details (fall back to reliably-selected student)\n\nconst studentLookup = $('Get Student Details').first().json;\n\nconst selectedStudent = $('Get Selected Student').first().json;\n\nconst student = (studentLookup && studentLookup.student_id) ? studentLookup : selectedStudent;\n \n// Get Team Membership\n\nconst membership = $('Get Team Membership').first().json;\n \n// Get Project Details (fall back to reliably-selected team)\n\nconst projectLookup = $('Get Project Details').first().json;\n\nconst selectedTeam = $('Get Selected Team').first().json;\n\nconst project = (projectLookup && projectLookup.team_id) ? projectLookup : selectedTeam;\n \n// Get complete Review + Cumulative data\n\nconst report = $('Get Evaluation Criteria 3').first().json;\n \n \n// Build final report data\n\nreturn [\n\n  {\n\n    json: {\n\n      // -------------------------\n\n      // STUDENT DETAILS\n\n      // -------------------------\n\n      student: {\n\n        student_id: student.student_id,\n\n        student_name: student.student_name,\n\n        roll_no: student.roll_no,\n\n        email: student.email,\n\n        phone: student.phone\n\n      },\n \n      // -------------------------\n\n      // TEAM / PROJECT DETAILS\n\n      // -------------------------\n\n      project: {\n\n        team_id: project.team_id,\n\n        team_number: project.team_number,\n\n        project_title: project.project_title,\n\n        supervisor_id: project.supervisor_id\n\n      },\n \n      // -------------------------\n\n      // REVIEW 1\n\n      // -------------------------\n\n      review_1: report.review_1,\n \n      // -------------------------\n\n      // REVIEW 2\n\n      // -------------------------\n\n      review_2: report.review_2,\n \n      // -------------------------\n\n      // CUMULATIVE RESULT\n\n      // -------------------------\n\n      cumulative_result: report.cumulative_result\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "94c3c46a-6e7b-48d1-ba83-443e3b24dc4f",
+      "name": "Prepare Final Report Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7008,
+        -704
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a professional academic mini project evaluation report using the following student evaluation data.\n \nStudent and project information:\n\n{{ JSON.stringify($json, null, 2) }}\n \nUse all the information provided above.\n ",
+        "options": {
+          "systemMessage": "=When analyzing performance, base every observation strictly on the numerical scores.\n \nScore interpretation:\n\n4 = Very Good\n\n3 = Good\n\n2 = Satisfactory\n\n1 = Needs Improvement\n \nDo not describe a score of 3 as \"excellent\" or \"strong\" unless supported by the score scale.\n \nDo not call a score of 2 \"poor\" or \"significant weakness\". Describe it as \"Satisfactory\" and identify it as an area that can be improved.\n \nDo not claim specific technical weaknesses unless they are directly supported by the criterion score or remarks.\n \nIMPORTANT REPORT RULES:\n \n1. Use only the student, project, Review-1 and Review-2 data provided.\n\n2. Do not invent any information.\n\n3. Do not assume technical strengths or weaknesses that are not directly supported by the scores or remarks.\n\n4. For every criterion, use this exact score interpretation:\n\n   4 = Very Good\n\n   3 = Good\n\n   2 = Satisfactory\n\n   1 = Needs Improvement\n\n5. Mention strengths only when supported by higher scores.\n\n6. Mention improvement areas only when supported by lower scores or remarks.\n\n7. Do not use words such as \"excellent\", \"poor\", \"weak\", \"strong\", or \"significant weakness\" unless explicitly supported by the evaluation data.\n\n8. The cumulative result must be calculated as:\n\n   Review-1 marks + Review-2 marks\n\n   and maximum marks = 80.\n\n9. Do not change any marks or percentages supplied in the input.\n\n10. Clearly separate Review-1, Review-2 and Cumulative Result.\n \nPrepare Report Output\n "
+        }
+      },
+      "id": "fb0446aa-8a80-4e75-a350-1afbcde445f7",
+      "name": "Prepare Report Output",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        7152,
+        -704
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "28311ec0-3adf-4177-941c-8aaeafc1629c",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        7024,
+        -496
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const ai = $input.first().json;\n \nconst report = ai.output || \"\";\n \nconst source = $('Prepare Final Report Data').first().json;\n \nreturn [\n\n  {\n\n    json: {\n\n      student_id: source.student.student_id,\n\n      student_name: source.student.student_name,\n\n      roll_no: source.student.roll_no,\n\n      email: source.student.email,\n \n      team_id: source.project.team_id,\n\n      team_number: source.project.team_number,\n\n      project_title: source.project.project_title,\n \n      review_1_marks: source.review_1.total_marks,\n\n      review_1_max_marks: source.review_1.max_marks,\n\n      review_1_percentage: source.review_1.percentage,\n \n      review_2_marks: source.review_2.total_marks,\n\n      review_2_max_marks: source.review_2.max_marks,\n\n      review_2_percentage: source.review_2.percentage,\n \n      cumulative_marks: source.cumulative_result.total_marks,\n\n      cumulative_max_marks: source.cumulative_result.max_marks,\n\n      cumulative_percentage: source.cumulative_result.percentage,\n \n      ai_report: report\n\n    }\n\n  }\n\n];\n "
+      },
+      "id": "f378b1e7-f9d3-46c4-abeb-15218d0a8d52",
+      "name": "Prepare Report Output1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7520,
+        -704
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "tableId": "ai_evaluation_reports",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "student_id",
+              "fieldValue": "={{ $json.student_id }}"
+            },
+            {
+              "fieldId": "team_id",
+              "fieldValue": "={{ $json.team_id }}"
+            },
+            {
+              "fieldId": "student_name",
+              "fieldValue": "={{ $json.student_name }}"
+            },
+            {
+              "fieldId": "roll_no",
+              "fieldValue": "={{ $json.roll_no }}"
+            },
+            {
+              "fieldId": "team_number",
+              "fieldValue": "={{ $json.team_number }}"
+            },
+            {
+              "fieldId": "project_title",
+              "fieldValue": "={{ $json.project_title }}"
+            },
+            {
+              "fieldId": "review_1_marks",
+              "fieldValue": "={{ $json.review_1_marks }}"
+            },
+            {
+              "fieldId": "review_1_max_marks",
+              "fieldValue": "={{ $json.review_1_max_marks }}"
+            },
+            {
+              "fieldId": "review_1_percentage",
+              "fieldValue": "={{ $json.review_1_percentage }}"
+            },
+            {
+              "fieldId": "review_2_marks",
+              "fieldValue": "={{ $json.review_2_marks }}"
+            },
+            {
+              "fieldId": "review_2_max_marks",
+              "fieldValue": "={{ $json.review_2_max_marks }}"
+            },
+            {
+              "fieldId": "review_2_percentage",
+              "fieldValue": "={{ $json.review_2_percentage }}"
+            },
+            {
+              "fieldId": "cumulative_marks",
+              "fieldValue": "={{ $json.cumulative_marks }}"
+            },
+            {
+              "fieldId": "cumulative_max_marks",
+              "fieldValue": "={{ $json.cumulative_max_marks }}"
+            },
+            {
+              "fieldId": "cumulative_percentage",
+              "fieldValue": "={{ $json.cumulative_percentage }}"
+            },
+            {
+              "fieldId": "ai_report",
+              "fieldValue": "={{ $json.ai_report }}"
+            }
+          ]
+        }
+      },
+      "id": "9d4b7a73-40e4-451d-8419-c0e22316d1f2",
+      "name": "Save AI Report",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        7744,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "h3QKjKGZjtwOj7V1",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "<__PLACEHOLDER_VALUE__Sender email address (e.g. evaluations@srkcollege.edu)__>",
+        "toEmail": "<__PLACEHOLDER_VALUE__Recipient email address__>",
+        "subject": "=Evaluation Report - {{ $json.student_name }} ({{ $json.roll_no }})",
+        "html": "=<h2>Evaluation Report</h2><p><strong>Student:</strong> {{ $json.student_name }} ({{ $json.roll_no }})</p><p><strong>Team:</strong> {{ $json.team_number }} | <strong>Project:</strong> {{ $json.project_title }}</p><p><strong>Review 1:</strong> {{ $json.review_1_marks }}/{{ $json.review_1_max_marks }} ({{ $json.review_1_percentage }}%)</p><p><strong>Review 2:</strong> {{ $json.review_2_marks }}/{{ $json.review_2_max_marks }} ({{ $json.review_2_percentage }}%)</p><p><strong>Cumulative:</strong> {{ $json.cumulative_marks }}/{{ $json.cumulative_max_marks }} ({{ $json.cumulative_percentage }}%)</p><hr><div>{{ $json.ai_report }}</div>",
+        "options": {}
+      },
+      "id": "6ea0b76a-f76c-4654-85a2-dfeed8385a49",
+      "name": "Send an Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        7968,
+        -704
+      ],
+      "alwaysOutputData": true,
+      "webhookId": "dc3fdf52-e67f-4cff-80b9-0930289c648e"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Student and Review Details": {
+      "main": [
+        [
+          {
+            "node": "Get Evaluation Criteria",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find student",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Evaluation Criteria": {
+      "main": [
+        [
+          {
+            "node": "Prepare Criteria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Criteria": {
+      "main": [
+        [
+          {
+            "node": "Evaluation Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation Form": {
+      "main": [
+        [
+          {
+            "node": "Prepare Evaluation Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Evaluation Result": {
+      "main": [
+        [
+          {
+            "node": "Find Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Team": {
+      "main": [
+        [
+          {
+            "node": "Team Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Team Exists": {
+      "main": [
+        [
+          {
+            "node": "Use Existing Team",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Existing Team": {
+      "main": [
+        [
+          {
+            "node": "Merge Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Team": {
+      "main": [
+        [
+          {
+            "node": "Merge Team",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Find student": {
+      "main": [
+        [
+          {
+            "node": "Student Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Student Exists": {
+      "main": [
+        [
+          {
+            "node": "Use Existing Student",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Student",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Existing Student": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Student": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Team": {
+      "main": [
+        [
+          {
+            "node": "Get Selected Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Get Selected Student",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Selected Team": {
+      "main": [
+        [
+          {
+            "node": "Merge Student & Team",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Student & Team": {
+      "main": [
+        [
+          {
+            "node": "Create Team number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Selected Student": {
+      "main": [
+        [
+          {
+            "node": "Merge Student & Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Existing Review": {
+      "main": [
+        [
+          {
+            "node": "Merge Review Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Review Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Review Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Project Review": {
+      "main": [
+        [
+          {
+            "node": "Merge Review Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Calculate Review 1 Result": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Calculate Cumulative Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Review Result1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Team number": {
+      "main": [
+        [
+          {
+            "node": "Find Project Review",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Review 2 Project Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Project Review": {
+      "main": [
+        [
+          {
+            "node": "Review Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Exists": {
+      "main": [
+        [
+          {
+            "node": "Use Existing Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Project Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Review 2 Project Review": {
+      "main": [
+        [
+          {
+            "node": "Find Review 2 Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Review 2 Scores": {
+      "main": [
+        [
+          {
+            "node": "Calculate Review Result1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Review Scores": {
+      "main": [
+        [
+          {
+            "node": "Save Review Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Review Scores": {
+      "main": [
+        [
+          {
+            "node": "Calculate Review Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Review Result": {
+      "main": [
+        [
+          {
+            "node": "Find Review 2 Project Review",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Review 1 Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Review 1 Scores": {
+      "main": [
+        [
+          {
+            "node": "Calculate Review 1 Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Cumulative Result": {
+      "main": [
+        [
+          {
+            "node": "Get Evaluation Criteria1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Evaluation Criteria1": {
+      "main": [
+        [
+          {
+            "node": "Get Evaluation Criteria 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Evaluation Criteria 3": {
+      "main": [
+        [
+          {
+            "node": "Get Student Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Student Details": {
+      "main": [
+        [
+          {
+            "node": "Get Team Membership",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Team Membership": {
+      "main": [
+        [
+          {
+            "node": "Get Project Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Project Details": {
+      "main": [
+        [
+          {
+            "node": "Prepare Final Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Final Report Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Report Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Report Output": {
+      "main": [
+        [
+          {
+            "node": "Prepare Report Output1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Prepare Report Output",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Report Output1": {
+      "main": [
+        [
+          {
+            "node": "Save AI Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save AI Report": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e3e92ea8-329f-4c7f-8870-29a03ea7a292",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "77c01dbcb3e585dba029ef71c334b82d472fc4586ad6bcb833e00d609001d0f9"
+  },
+  "nodeGroups": [],
+  "id": "KJ51LHds9xsRW4fe",
+  "tags": []
+}
